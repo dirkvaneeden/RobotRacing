@@ -7,6 +7,8 @@ interface EventItem {
   id: string;
   description?: string;
   status: string;
+  event_type?: string;
+  event_date?: string;
 }
 
 interface Racer {
@@ -74,12 +76,12 @@ export default function AdminCheckIn() {
     return () => clearTimeout(timer);
   }, [searchId]);
 
-  // Load Released Events
+  // Load Released Events with event_type and event_date
   useEffect(() => {
     const fetchEvents = async () => {
       const { data, error } = await supabase
         .from('events')
-        .select('id, description, status')
+        .select('id, description, status, event_type, event_date')
         .ilike('status', 'Released')
         .order('created_at', { ascending: false });
 
@@ -286,11 +288,17 @@ export default function AdminCheckIn() {
                 onChange={(e) => setSelectedEventId(e.target.value)}
                 className="w-full bg-[#f8f9fa] border border-[#d9d9d9] rounded-sm p-2.5 text-sm font-semibold text-slate-800 focus:outline-none focus:border-[#0a6ed1]"
               >
-                {events.map((evt) => (
-                  <option key={evt.id} value={evt.id}>
-                    {evt.description || `Event ${evt.id.substring(0, 8)}`}
-                  </option>
-                ))}
+                {events.map((evt) => {
+                  const typeLabel = evt.event_type ? `${evt.event_type} - ` : '';
+                  const descLabel = evt.description || `Event ${evt.id.substring(0, 8)}`;
+                  const dateLabel = evt.event_date ? ` (${evt.event_date})` : '';
+
+                  return (
+                    <option key={evt.id} value={evt.id}>
+                      {`${descLabel}${dateLabel}`}
+                    </option>
+                  );
+                })}
               </select>
             </div>
 

@@ -8,6 +8,7 @@ interface EventItem {
   name?: string;
   title?: string;
   description?: string;
+  event_type?: string;
   event_date?: string;
   status: string;
 }
@@ -45,7 +46,7 @@ export default function RacerRegistration() {
       setLoadingEvents(true);
       const { data, error } = await supabase
         .from('events')
-        .select('*')
+        .select('id, description, event_type, event_date, status, created_at')
         .eq('status', 'Released')
         .order('created_at', { ascending: false });
 
@@ -213,11 +214,13 @@ export default function RacerRegistration() {
                   className="w-full bg-[#f8f9fa] border border-[#d9d9d9] rounded-sm p-2.5 text-sm font-semibold text-slate-800 focus:outline-none focus:border-[#0a6ed1] truncate"
                 >
                   {events.map((evt) => {
-                    const eventTitle = evt.name || evt.title || `Event ${evt.id.substring(0, 8)}`;
-                    const eventDesc = evt.description ? ` - ${evt.description}` : '';
+                    const typeLabel = evt.event_type ? `${evt.event_type} - ` : '';
+                    const descLabel = evt.description || `Event ${evt.id.substring(0, 8)}`;
+                    const dateLabel = evt.event_date ? ` (${evt.event_date})` : '';
+
                     return (
                       <option key={evt.id} value={evt.id}>
-                        {eventTitle}{eventDesc}
+                        {`${descLabel}${dateLabel}`}
                       </option>
                     );
                   })}
@@ -231,7 +234,7 @@ export default function RacerRegistration() {
             <div className="mt-4 bg-[#f8f9fa] border border-[#e5e5e5] p-4 rounded-sm flex flex-col md:flex-row justify-between items-start md:items-center gap-2">
               <div>
                 <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">
-                  Event Description
+                  Event Details
                 </span>
                 <p className="text-sm font-medium text-slate-800 mt-0.5">
                   {selectedEvent.description || 'No description available for this event.'}
@@ -243,7 +246,7 @@ export default function RacerRegistration() {
                 </span>
                 {selectedEvent.event_date && (
                   <span className="text-xs font-mono font-semibold text-slate-600 bg-white px-2 py-1 border border-slate-200 rounded">
-                    {new Date(selectedEvent.event_date).toLocaleDateString()}
+                    {selectedEvent.event_date}
                   </span>
                 )}
               </div>

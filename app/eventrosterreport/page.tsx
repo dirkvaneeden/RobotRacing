@@ -7,6 +7,7 @@ import * as XLSX from 'xlsx';
 interface EventItem {
   id: string;
   description?: string;
+  event_date?: string;
   created_at: string;
 }
 
@@ -39,7 +40,7 @@ export default function EventRosterReport() {
     const fetchEvents = async () => {
       const { data, error } = await supabase
         .from('events')
-        .select('id, description, created_at')
+        .select('id, description, event_date, created_at')
         .order('created_at', { ascending: false });
 
       if (error) {
@@ -111,7 +112,7 @@ export default function EventRosterReport() {
 
     const worksheet = XLSX.utils.json_to_sheet(excelRows);
     const workbook = XLSX.utils.book_new();
-    
+
     // Clean sheet name (Excel limits sheet titles to 31 chars)
     const cleanSheetName = eventTitle.substring(0, 30).replace(/[:\\/?*\[\]]/g, '');
     XLSX.utils.book_append_sheet(workbook, worksheet, cleanSheetName || 'Event Roster');
@@ -138,7 +139,7 @@ export default function EventRosterReport() {
   return (
     <div className="min-h-screen bg-[#f5f6f7] font-sans text-slate-800 p-6 md:p-8">
       <div className="max-w-6xl mx-auto space-y-6">
-        
+
         {/* Top Control Bar */}
         <div className="bg-white border border-[#d9d9d9] rounded-sm p-6 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="flex-1">
@@ -154,11 +155,20 @@ export default function EventRosterReport() {
                 onChange={(e) => setSelectedEventId(e.target.value)}
                 className="w-full bg-[#f8f9fa] border border-[#d9d9d9] rounded-sm px-3 py-2 text-sm font-semibold text-slate-800 focus:outline-none focus:border-[#0a6ed1]"
               >
-                {events.map((evt) => (
-                  <option key={evt.id} value={evt.id}>
-                    {evt.description || `Event ${evt.id.substring(0, 8)}`}
-                  </option>
-                ))}
+                {events.map((evt) => {
+                  const descLabel = evt.description || `Event ${evt.id.substring(0, 8)}`;
+                  const dateLabel = evt.event_date
+                    ? ` (${evt.event_date})`
+                    : evt.created_at
+                    ? ` (${new Date(evt.created_at).toLocaleDateString()})`
+                    : '';
+
+                  return (
+                    <option key={evt.id} value={evt.id}>
+                      {`${descLabel}${dateLabel}`}
+                    </option>
+                  );
+                })}
               </select>
             </div>
 
@@ -241,7 +251,7 @@ export default function EventRosterReport() {
                       </td>
                       <td className="py-3 px-4 text-center font-bold text-slate-900 text-base">
                         {item.total_runs ?? 0}
-                        </td>
+                      </td>
                     </tr>
                   ))}
                 </tbody>

@@ -7,7 +7,7 @@ interface EventItem {
   id: string;
   name?: string;
   title?: string;
-  description?: string;
+  event_type?: string;
   event_date?: string;
   status: string;
 }
@@ -348,13 +348,13 @@ export default function MarshalDashboard() {
                   className="w-full bg-[#f8f9fa] border border-[#d9d9d9] rounded-sm p-2.5 text-sm font-semibold text-slate-800 focus:outline-none focus:border-[#0a6ed1] disabled:opacity-60 truncate"
                 >
                   {events.map((evt) => {
-                    const eventTitle =
-                      evt.name || evt.title || `Event ${evt.id.substring(0, 8)}`;
-                    const eventDesc = evt.description ? ` - ${evt.description}` : '';
+                    const eventTitle = evt.event_type || evt.name || evt.title || 'Unnamed Event';
+                    const eventDate = evt.event_date
+                      ? ` (${new Date(evt.event_date).toLocaleDateString()})`
+                      : '';
                     return (
                       <option key={evt.id} value={evt.id}>
-                        {eventTitle}
-                        {eventDesc}
+                        {eventTitle}{eventDate}
                       </option>
                     );
                   })}
