@@ -5,7 +5,7 @@ import { supabase } from '../../lib/supabase';
 
 interface EventItem {
   id: string;
-  name?: string;
+  description?: string;
   title?: string;
   event_type?: string;
   event_date?: string;
