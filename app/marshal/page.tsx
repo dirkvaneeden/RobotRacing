@@ -348,7 +348,7 @@ export default function MarshalDashboard() {
                   className="w-full bg-[#f8f9fa] border border-[#d9d9d9] rounded-sm p-2.5 text-sm font-semibold text-slate-800 focus:outline-none focus:border-[#0a6ed1] disabled:opacity-60 truncate"
                 >
                   {events.map((evt) => {
-                    const eventTitle = evt.event_type || evt.name || evt.title || 'Unnamed Event';
+                    const eventTitle = evt.event_type || evt.description || evt.title || 'Unnamed Event';
                     const eventDate = evt.event_date
                       ? ` (${new Date(evt.event_date).toLocaleDateString()})`
                       : '';
