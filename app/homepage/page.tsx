@@ -133,24 +133,24 @@ export default function HomePage() {
         </svg>
       ),
     },
-    {
-      title: 'Driver Registration',
-      description: 'Self-service or entry kiosk for drivers registering for current or upcoming events.',
-      href: '/driverregistration',
-      badge: 'New Registrations',
-      accentColor: 'border-l-teal-500',
-      iconBg: 'bg-teal-50 text-teal-600',
-      requiresAdmin: false,
+        {
+      title: 'Driver Events Report & Export',
+      description: 'View registered racers, monitor check-in status, and export official trackside Excel sheets.',
+      href: '/eventrosterreport',
+      badge: 'Report',
+      accentColor: 'border-l-emerald-600',
+      iconBg: 'bg-emerald-50 text-emerald-700',
+      requiresAdmin: true,
       icon: (
         <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z" />
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
         </svg>
       ),
     },
     {
-      title: 'Event Roster & Export',
+      title: 'Driver Stats & Export',
       description: 'View registered racers, monitor check-in status, and export official trackside Excel sheets.',
-      href: '/eventrosterreport',
+      href: '/reports',
       badge: 'Report',
       accentColor: 'border-l-emerald-600',
       iconBg: 'bg-emerald-50 text-emerald-700',
@@ -176,6 +176,34 @@ export default function HomePage() {
         </svg>
       ),
     },
+        {
+      title: 'Event Management',
+      description: 'Create new drag events, update track schedules, and configure event parameters.',
+      href: '/events',
+      badge: 'Admin',
+      accentColor: 'border-l-amber-500',
+      iconBg: 'bg-amber-50 text-amber-600',
+      requiresAdmin: true,
+      icon: (
+        <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+        </svg>
+      ),
+    },
+        {
+      title: 'Driver Registration',
+      description: 'Self-service or entry kiosk for drivers registering for current or upcoming events.',
+      href: '/driverregistration',
+      badge: 'New Registrations',
+      accentColor: 'border-l-teal-500',
+      iconBg: 'bg-teal-50 text-teal-600',
+      requiresAdmin: false,
+      icon: (
+        <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z" />
+        </svg>
+      ),
+    },
     {
       title: 'Event Registration',
       description: 'Register for upcoming events you wish to participate in.',
@@ -190,20 +218,7 @@ export default function HomePage() {
         </svg>
       ),
     },
-    {
-      title: 'Event Management',
-      description: 'Create new drag events, update track schedules, and configure event parameters.',
-      href: '/events',
-      badge: 'Admin',
-      accentColor: 'border-l-amber-500',
-      iconBg: 'bg-amber-50 text-amber-600',
-      requiresAdmin: true,
-      icon: (
-        <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
-        </svg>
-      ),
-    },
+
   ];
 
   const visibleCards = isLoggedIn

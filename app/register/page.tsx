@@ -21,6 +21,7 @@ interface RacerProfile {
   car_type: string;
   id_number: string;
   license_expiry?: string;
+  is_blocked?: boolean;
 }
 
 export default function RacerRegistration() {
@@ -105,12 +106,15 @@ export default function RacerRegistration() {
     setValidatingId(true);
     const { data, error } = await supabase
       .from('racers')
-      .select('id, first_name, surname, race_number, car_type, id_number, license_expiry')
+      .select('id, first_name, surname, race_number, car_type, id_number, license_expiry, is_blocked')
       .eq('id_number', cleanId)
       .single();
 
     if (error || !data) {
       setIdError('No racer found matching this ID number.');
+      setRacer(null);
+    } else if (data.is_blocked) {
+      setIdError('Your account is currently blocked. Please contact the office for assistance.');
       setRacer(null);
     } else {
       setIdError('');
@@ -130,6 +134,11 @@ export default function RacerRegistration() {
 
     if (!racer) {
       setMessage({ text: 'Valid racer profile required before entering.', type: 'error' });
+      return;
+    }
+
+    if (racer.is_blocked) {
+      setMessage({ text: 'Cannot register: Account is blocked. Please contact the office.', type: 'error' });
       return;
     }
 
@@ -373,7 +382,8 @@ export default function RacerRegistration() {
                   !selectedEventId ||
                   submitting ||
                   events.length === 0 ||
-                  Boolean(expiryInfo?.isExpired)
+                  Boolean(expiryInfo?.isExpired) ||
+                  Boolean(racer?.is_blocked)
                 }
                 className="w-full md:w-auto px-8 py-2.5 bg-[#0a6ed1] hover:bg-[#0854a0] text-white text-sm font-semibold rounded-sm shadow-sm transition disabled:opacity-50"
               >
